@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: amazon-like-backend
+  datasource:
+    url: jdbc:h2:mem:amazonlike
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+
+server:
+  port: 8080
+
+jwt:
+  secret: mySecretKeyForJWTTokenGenerationThatShouldBeAtLeast256BitsLong
+  expiration: 86400000 # 24 hours in milliseconds
+
+logging:
+  config: classpath:log4j2.xml
